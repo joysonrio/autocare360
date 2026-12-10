@@ -1,0 +1,27 @@
+.module-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 20px;
+  align-items: start;
+}
+.module-workspace .panel { padding: 24px; min-width: 0; }
+.module-workspace h2 { margin: 0 0 18px; font-size: 18px; }
+.module-workspace form, .module-workspace label { display: grid; gap: 8px; }
+.module-workspace form { gap: 16px; }
+.module-workspace label { font-size: 14px; font-weight: 600; }
+.module-workspace input, .module-workspace select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface);
+  color: var(--app-ink);
+}
+.module-workspace form button { justify-self: start; }
+.module-record { border-top: 1px solid var(--app-border); padding: 16px 0; overflow-wrap: anywhere; }
+.module-record header, .module-record dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
+.module-record time, .module-record dt { color: var(--app-muted); }
+.module-record dl { display: grid; gap: 6px; margin: 12px 0 0; font-size: 14px; }
+.module-record dd { margin: 0; }
+@media (max-width: 850px) { .module-workspace-grid { grid-template-columns: 1fr; } }

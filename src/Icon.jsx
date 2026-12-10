@@ -1,0 +1,68 @@
+const paths = {
+  car: 'M3 16v-4l2-2 2-5h10l2 5 2 2v4H3Zm2 0v3m14-3v3M5 10h14M7 13h1m8 0h1',
+  chart: 'M3 3v18h18M8 16v-4m5 4V7m5 9v-6',
+  trend: 'm3 17 6-6 4 4 7-8m-5 0h5v5',
+  downtrend: 'm3 7 6 6 4-4 7 8m-5 0h5v-5',
+  wallet: 'M20 7V5H5a2 2 0 0 0 0 4h16v11H5a2 2 0 0 1-2-2V7m18 6h-5v3h5',
+  tool: 'M14 6a5 5 0 0 0-6 6l-5 5 4 4 5-5a5 5 0 0 0 6-6l-3 3-3-3 3-3Z',
+  clipboard: 'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 11h8m-8 5h8',
+  warning: 'M12 3 2 20h20L12 3Zm0 6v5m0 3h.01',
+  bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0',
+  upload: 'M7 17H5a4 4 0 1 1 1-8 6 6 0 0 1 11-2 5 5 0 0 1 1 10h-1m-8-4 3-3 3 3m-3-3v11',
+  camera: 'M3 7h5l2-3h4l2 3h5v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  road: 'M7 3 3 21M17 3l4 18m-9-17v3m0 4v3m0 4v3',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2',
+  idea: 'M9 18h6m-5 3h4m-5-6c-1-1-3-3-3-6a6 6 0 0 1 12 0c0 3-2 5-3 6',
+  battery: 'M3 7h17v10H3zM22 10v4M6 10v4m3-4v4m3-4v4',
+  bolt: 'm13 2-9 12h7l-1 8 10-12h-7l1-8Z',
+  fuel: 'M3 21h13M5 21V4h9v17M5 11h9m0 3h2v3a2 2 0 0 0 4 0V9l-3-3',
+  video: 'M3 5h13v14H3zM16 10l5-3v10l-5-3',
+  play: 'm8 4 12 8-12 8V4Z',
+  stop: 'M5 5h14v14H5z',
+  folder: 'M3 5h7l2 3h9v12H3z',
+  pin: 'M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+  chip: 'M6 6h12v12H6zM9 9h6v6H9zM9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3',
+  globe: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18m-9-9c4 5 4 13 0 18-4-5-4-13 0-18Z',
+  target: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-5 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  signal: 'M4 19h.01M4 14a6 6 0 0 1 6 6M4 9a11 11 0 0 1 11 11M4 4a16 16 0 0 1 16 16',
+  check: 'm4 12 5 5L20 6',
+  hourglass: 'M6 3h12M6 21h12M7 3v4l5 5 5-5V3M7 21v-4l5-5 5 5v4',
+  settings: 'm10 3-.5 3-2 1-3-.8-2 3L5 12v1l-2.5 2.8 2 3 3-.8 2 1 .5 2h4l.5-2 2-1 3 .8 2-3L19 13v-1l2.5-2.8-2-3-3 .8-2-1-.5-3h-4ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  nut: 'm7 3-5 9 5 9h10l5-9-5-9H7Zm8 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  snow: 'M12 2v20M4 7l16 10M4 17 20 7M9 4l3 3 3-3m-6 16 3-3 3 3',
+  box: 'm3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10m-5-16 9 4',
+  search: 'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1.5 4.5L21 21',
+  calendar: 'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',
+  parking: 'M3 3h18v18H3zM9 17V7h4a3 3 0 0 1 0 6H9',
+  key: 'M16 14a5 5 0 1 0-5-5l-8 8v4h4v-3h3v-3l2-2m5-5h.01',
+  sound: 'M3 9h4l5-5v16l-5-5H3zm12-1a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14',
+  temperature: 'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0Zm2-4v7',
+  drop: 'M12 3c3 4 6 8 6 12a6 6 0 0 1-12 0c0-4 3-8 6-12Z',
+  wheel: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-5 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4-9v5m0 8v5M3 12h5m8 0h5',
+  shield: 'M12 3 4 6v6c0 4 3 7 8 9 5-2 8-5 8-9V6l-8-3Zm-4 9 3 3 5-6',
+  save: 'M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-7h8v7',
+  trash: 'M3 6h18M8 6V3h8v3M6 6l1 15h10l1-15m-8 4v7m4-7v7',
+  close: 'm6 6 12 12M18 6 6 18',
+  dot: 'M12 12h.01',
+  circle: 'M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z',
+  plus: 'M12 5v14M5 12h14',
+  arrow: 'M4 12h15m-6-6 6 6-6 6',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  overview: 'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+  help: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 4 3c-1 0-1 1-1 2m0 3h.01',
+  exit: 'M10 4H4v16h6m0-8h11m-4-4 4 4-4 4',
+  plate: 'M3 6h18v12H3zm4 4h3m-3 4h3m4-4h3m-3 4h3',
+  activity: 'M2 12h5l3-7 4 14 3-7h5',
+  cube: 'm12 3 9 5v8l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v8',
+}
+
+export default function Icon({ name, className = '' }) {
+  return (
+    <svg className={`ui-icon ${className}`} viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"
+      aria-hidden="true" focusable="false">
+      <path d={paths[name]} />
+    </svg>
+  )
+}
